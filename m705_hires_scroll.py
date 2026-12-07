@@ -9,6 +9,8 @@ import time
 
 import hid  # from: pip install --user hidapi
 
+ENABLE_LOGGING = False
+
 LOGITECH_VID = 0x046D
 DEFAULT_PID = 0xC52B
 HIDPP_USAGE_PAGE = 0xFF00
@@ -257,11 +259,14 @@ def main():
     parser.add_argument("--quiet", action="store_true", help="Disable per-scroll-event logs")
     args = parser.parse_args()
 
-    logging.basicConfig(
-        level=logging.DEBUG,
-        format="%(asctime)s.%(msecs)03d [%(levelname)s] %(message)s",
-        datefmt="%H:%M:%S",
-    )
+    if ENABLE_LOGGING:
+        logging.basicConfig(
+            level=logging.DEBUG,
+            format="%(asctime)s.%(msecs)03d [%(levelname)s] %(message)s",
+            datefmt="%H:%M:%S",
+        )
+    else:
+        logging.disable(logging.CRITICAL)   # silences CRITICAL and below (i.e. everything)
 
     s_dev, l_dev = open_receiver_channels(forced_pid=args.pid)
     enable_receiver_notifications(s_dev)
