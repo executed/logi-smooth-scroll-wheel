@@ -72,7 +72,11 @@ You can combine `ENABLE_LOGGING = True` with `--quiet` to see connection and mod
 
 For everyday use, it is recommended to configure the script to start automatically at user logon via Windows Task Scheduler (running via `.venv\Scripts\pythonw.exe` so no console window stays open).
 
-An example Task Scheduler XML file is included in the project root. You must adapt it for your own Windows user account and local folder path before importing.
+An example Task Scheduler XML file is included in the project root (win_task_scheduler_import.xml). 
+https://github.com/executed/logi-smooth-scroll-wheel/blob/master/win_task_scheduler_import.xml
+
+
+You must adapt it for your own Windows user account and local folder path before importing.
 
 ### 1. Find Your Username and SID
 
